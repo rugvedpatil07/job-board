@@ -16,6 +16,8 @@ import Register from './pages/Register';
 import CandidateDashboard from './pages/CandidateDashboard';
 import EmployerDashboard from './pages/EmployerDashboard';
 import PostJob from './pages/PostJob';
+import Privacy from './pages/Privacy';
+import Security from './pages/Security';
 
 function App() {
   return (
@@ -30,6 +32,8 @@ function App() {
               <Route path="/jobs/:id" element={<JobDetail />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/security" element={<Security />} />
               
               <Route 
                 path="/candidate/dashboard" 
