@@ -6,8 +6,8 @@ const Footer = () => {
     <footer className="w-full py-16 bg-gray-900 border-t border-gray-800 mt-auto text-white">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-12 px-8 max-w-7xl mx-auto">
         <div className="col-span-1 md:col-span-1">
-          <Link to="/" className="text-2xl font-black bg-gradient-to-r from-blue-400 to-indigo-500 bg-clip-text text-transparent mb-6 block">CareerStream</Link>
-          <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-xs">
+          <Link to="/" className="text-2xl font-black bg-gradient-to-r from-blue-400 to-indigo-500 bg-clip-text text-transparent mb-6 inline-block">CareerStream</Link>
+          <p className="text-gray-400 text-sm leading-relaxed mb-6 w-full md:pr-4">
             Connecting ambition with opportunity since 2024. Your trusted partner in professional growth and security.
           </p>
         </div>
