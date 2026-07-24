@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareerStream | Find Your Next Career Move</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#bec6e0",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "surface-bright": "#f8f9ff",
+                    "surface-variant": "#d3e4fe",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface-tint": "#565e74",
+                    "surface-container": "#e5eeff",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#bec6e0",
+                    "outline-variant": "#c6c6cd",
+                    "on-tertiary-fixed": "#002113",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#cbdbf5",
+                    "on-primary-fixed": "#131b2e",
+                    "outline": "#76777d",
+                    "primary-container": "#131b2e",
+                    "secondary": "#0051d5",
+                    "on-primary-container": "#7c839b",
+                    "background": "#f8f9ff",
+                    "surface-container-highest": "#d3e4fe",
+                    "primary-fixed": "#dae2fd",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#45464d",
+                    "on-background": "#0b1c30",
+                    "surface-container-high": "#dce9ff",
+                    "tertiary-container": "#002113",
+                    "surface-container-low": "#eff4ff",
+                    "tertiary-fixed": "#6ffbbe",
+                    "on-secondary-container": "#fefcff",
+                    "primary": "#000000",
+                    "surface": "#f8f9ff",
+                    "on-tertiary-container": "#009668",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#213145",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#0b1c30",
+                    "inverse-on-surface": "#eaf1ff",
+                    "tertiary": "#000000",
+                    "secondary-fixed": "#dbe1ff",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "on-secondary-fixed": "#00174b",
+                    "secondary-container": "#316bf3",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#005236"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "xl": "32px",
+                    "base": "4px",
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "title-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "title-lg": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .job-card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .logo-cloud img {
+            filter: grayscale(1) opacity(0.6);
+            transition: all 0.3s ease;
+        }
+        .logo-cloud img:hover {
+            filter: grayscale(0) opacity(1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky z-50 bg-surface-container-lowest shadow-sm border-b border-outline-variant">
+<div class="flex justify-between items-center w-full px-lg py-md max-w-container-max mx-auto">
+<div class="flex items-center gap-xl">
+<span class="font-headline-md text-headline-md font-bold text-primary">CareerStream</span>
+<nav class="hidden md:flex gap-lg items-center">
+<a class="text-secondary font-bold border-b-2 border-secondary pb-1 font-body-md text-body-md" href="#">Find Jobs</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md text-body-md" href="#">Post a Job</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md text-body-md" href="#">Companies</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md text-body-md" href="#">Salaries</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<button class="px-md py-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-all font-body-md">Login</button>
+<button class="bg-secondary text-white px-md py-sm rounded-xl font-bold hover:opacity-90 active:scale-95 transition-all font-body-md">Sign Up</button>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative pt-24 pb-32 overflow-hidden">
+<div class="absolute inset-0 z-0 opacity-10">
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-secondary-container rounded-full blur-3xl"></div>
+<div class="absolute top-1/2 -right-24 w-64 h-64 bg-tertiary-fixed rounded-full blur-3xl"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-lg text-center">
+<h1 class="font-display-lg text-display-lg mb-md max-w-3xl mx-auto">Find your next career move</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-2xl mx-auto">Discover thousands of job opportunities from leading companies and take the next step in your professional journey.</p>
+<!-- Search Component -->
+<div class="max-w-4xl mx-auto bg-surface-container-lowest p-sm rounded-full shadow-lg border border-outline-variant flex flex-col md:flex-row items-center gap-base mb-xl">
+<div class="flex-1 flex items-center px-md w-full border-b md:border-b-0 md:border-r border-outline-variant py-sm md:py-0">
+<span class="material-symbols-outlined text-outline mr-sm" data-icon="search">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 font-body-md placeholder:text-outline" placeholder="Job title, keywords, or company" type="text"/>
+</div>
+<div class="flex-1 flex items-center px-md w-full py-sm md:py-0">
+<span class="material-symbols-outlined text-outline mr-sm" data-icon="location_on">location_on</span>
+<input class="w-full bg-transparent border-none focus:ring-0 font-body-md placeholder:text-outline" placeholder="City or remote" type="text"/>
+</div>
+<button class="w-full md:w-auto bg-secondary text-white px-xl py-md rounded-full font-bold hover:shadow-md transition-all">Search Jobs</button>
+</div>
+<div class="flex flex-col sm:flex-row justify-center gap-md">
+<button class="px-xl py-md bg-secondary text-white rounded-xl font-bold flex items-center justify-center gap-sm hover:opacity-90 transition-all">
+<span class="material-symbols-outlined" data-icon="work">work</span> Find a Job
+                    </button>
+<button class="px-xl py-md bg-surface-container-lowest border border-secondary text-secondary rounded-xl font-bold flex items-center justify-center gap-sm hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined" data-icon="post_add">post_add</span> Post a Job
+                    </button>
+</div>
+</div>
+</section>
+<!-- Trust Signals / Logo Cloud -->
+<section class="py-xl bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-lg">
+<p class="text-center font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-lg">Trusted by high-growth companies</p>
+<div class="logo-cloud flex flex-wrap justify-center items-center gap-xl md:gap-32">
+<img class="h-8 w-auto" data-alt="A clean, professional logo of a fictional global technology corporation with a minimalist geometric icon and bold sans-serif typography. The style is modern, corporate, and high-trust, rendered in a neutral dark gray to maintain a light-mode aesthetic. Soft studio lighting ensures the logo looks premium and crisp." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNH7XftnWrSTPQwnYjQ_rYotTkSmg2TS4V-chsCHMzpeUCv-Hp5aWU6xx4HWw-CPRftVviAytsHfs_OYXY47ntfwg2sVG4Fh_1F8H7q03PyJliLuPruN3FSdj72q6N_3wWU3q6LrQZz570Y0Mj0mVTdyTAG5j09pZNX6Sw29XtCydZngB73C6Erf1_gl6jZadaxLZYYC-VSnLL4kXnIDqD4gwQbZNcFPgVh8yA08H-hRw9fOSE_YVOPUSGerr0g9lGYoS366LSK4w"/>
+<img class="h-8 w-auto" data-alt="A minimalist logo for a leading fintech startup, featuring an abstract line art symbol representing growth and stability. The design uses professional blue tones and a clean, high-end font. The overall aesthetic is forward-thinking and reliable, perfectly suited for a corporate job board platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoYaHCHYrwYMF5ozNZlm1WC3_lN0Lissi8xrRCCaWNRIMoi3Rgx2pXK-PupWNs3zsjz6SykkSSMKBPRadpMZTRwEPuOH7Nt9zws2_RGyeQj5t7vbLOra7tWeYro1Xv34diciZycE_qKXVPiBKdeg41zO3psC7m0_FM_3-jomw5u0NUw5Pvcq37mTTvpEDoCBh0qDAwbdlxskqHo76n7EU4mAOcj5UbW0jH-5YbINhwiaoJSbOXRJrcmWmNGBzFVDmjws-Ifuf1hMs"/>
+<img class="h-8 w-auto" data-alt="A sophisticated brand logo for a creative agency, showcasing an elegant and modern wordmark with unique letterforms. The color palette is composed of professional grays and deep blacks. The lighting is even and soft, emphasizing the premium quality and established nature of the company." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7l1ywYgKKXTspISIg5f2wlCaFqNhKtcb0timqy9VCLH0ZzZC3V-mkc5Tk6HXbovICVdCpiaHvimrh8ZH611Jdr7JOjiLE-B-pAozeVvNEKP5-SPZO4W4-Ra_w-jvg3NjcGSTNXQK1svPHVG4jpgnW2UXUUlOihqKkFUbLtfw6YF5woAkVJ4-qvEy9FpEXqo0pSwqnzSTdUr01gEuDgBV_r2_-wnlwdemzfcgexsUk5HH5w1SxSWy0MwgXogM-MovEfZNwRVAMMys"/>
+<img class="h-8 w-auto" data-alt="The logo of a major healthcare provider, featuring a simple and iconic medical symbol re-imagined with a modern, friendly twist. The typography is clean and approachable. It's presented in a neutral, professional style to fit seamlessly into a clean UI design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAV7O3aipYnZAznk-XX3WbT-upFvKdF0CvjAMJpajXifPZkaDTtU5tI14lVaCcT7KsSstwRxtzKn2E4Q3kiY3u_i8uA1yEQXgbXolF6FobtP39yF6WYZayLtI3z3Mlxm4Ii7S2deeVsOkSZUgJ4X-S6lEd44MgKvm972VoOqy6SJpYpQnfVUMoSpyj6nPSf0IxxLsY52eKxx6pCJWf9Bw8cdjOKvfOYvtiXbg_0nC9XnOvksurlAFmfF9ysYOW-ddu4bb-cgN0QA8U"/>
+</div>
+</div>
+</section>
+<!-- Platform Stats -->
+<section class="py-xl border-y border-outline-variant bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-lg grid grid-cols-2 md:grid-cols-4 gap-gutter text-center">
+<div>
+<p class="font-headline-lg text-headline-lg text-secondary">450k+</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Active Jobs</p>
+</div>
+<div>
+<p class="font-headline-lg text-headline-lg text-secondary">12k+</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Companies</p>
+</div>
+<div>
+<p class="font-headline-lg text-headline-lg text-secondary">2.5M</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Success Stories</p>
+</div>
+<div>
+<p class="font-headline-lg text-headline-lg text-secondary">100%</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Verified Listings</p>
+</div>
+</div>
+</section>
+<!-- Featured Jobs Section -->
+<section class="py-xl max-w-container-max mx-auto px-lg">
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Featured Opportunities</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Hand-picked roles from top-tier employers</p>
+</div>
+<a class="hidden md:flex items-center gap-xs text-secondary font-bold hover:underline" href="#">
+                    View all jobs <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Job Card 1 -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant job-card-hover transition-all duration-300 flex flex-col h-full">
+<div class="flex justify-between items-start mb-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A minimalist professional logo for a software engineering company, using clean geometric shapes in a secondary blue color scheme. The design is crisp, modern, and perfectly centered within a light-colored rounded square container. The overall feel is corporate and trustworthy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCobINtQwMDXBe195NA9Ql_YBATQ-2DxsWsBgKbZDNY6DxwkjlgbBNGVh1c5af8b0I5O8Xpu3RurqZaVffVJP3DNBnTDbeJ1raek7IHtfo8x4wkHyOIsHHOBM-E0MYOJEzMb_n0oYtN5hsWVQxZUPb_EXXipSf717CPxqnmyqwRJjXFeY8RiMLfPaX30tsrarZ-WJW4ZWUNAFkKB9WTxWTv2Pa0_cqOLKru8Gm9qcZldz0uZe7GYqFxe0vPGVSpeUfin7ZZFKhVAvY"/>
+</div>
+<span class="px-sm py-xs bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full font-label-md text-label-md uppercase">New</span>
+</div>
+<h3 class="font-title-lg text-title-lg mb-xs">Senior Product Designer</h3>
+<p class="text-on-surface-variant font-body-md mb-md">Innovate Corp • London, UK</p>
+<div class="flex flex-wrap gap-xs mb-lg">
+<span class="px-sm py-xs bg-surface-container rounded-lg font-label-md text-label-md text-secondary">Full-time</span>
+<span class="px-sm py-xs bg-surface-container rounded-lg font-label-md text-label-md text-secondary">$120k - $160k</span>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-md text-label-md text-outline">Posted 2h ago</span>
+<button class="text-secondary font-bold hover:text-primary transition-colors">Apply Now</button>
+</div>
+</div>
+<!-- Job Card 2 -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant job-card-hover transition-all duration-300 flex flex-col h-full">
+<div class="flex justify-between items-start mb-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A high-tech company logo for an AI research firm, featuring an abstract circuit-inspired mark. The logo is clean and minimalist, rendered in professional dark slate tones on a bright background. The aesthetic communicates advanced technology and high-end professional environments." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-jH5rPS5dMb-OYN5R2q5tk_UBcfdXsOTJVBbQRAXCP_Em-vl6aF7Js1-V8oAfbbPlLzzuGMNjfjaw67a3cclENbJQJl_J5LF5iHGDSAyMDU6LGisjUcee28svbnDDaS1T-aP3SpQwyRPk5jsBhJzFhZTuWDX67EafZce_ev6oEhLybUrEXG-TaUfrJYv1JW4MwxWWxicxwvuFIexDO-OS0Eoi9EIKhaR9UxdLIvKbbRxFM5NNlgAtvl2JY8aOYVq46s-6rFbegIg"/>
+</div>
+<button class="text-outline hover:text-secondary transition-colors">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+</button>
+</div>
+<h3 class="font-title-lg text-title-lg mb-xs">Full Stack Engineer</h3>
+<p class="text-on-surface-variant font-body-md mb-md">CloudFlow • Remote</p>
+<div class="flex flex-wrap gap-xs mb-lg">
+<span class="px-sm py-xs bg-surface-container rounded-lg font-label-md text-label-md text-secondary">Contract</span>
+<span class="px-sm py-xs bg-surface-container rounded-lg font-label-md text-label-md text-secondary">$80 - $110 / hr</span>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-md text-label-md text-outline">Posted 5h ago</span>
+<button class="text-secondary font-bold hover:text-primary transition-colors">Apply Now</button>
+</div>
+</div>
+<!-- Job Card 3 -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant job-card-hover transition-all duration-300 flex flex-col h-full">
+<div class="flex justify-between items-start mb-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A sophisticated corporate identity for a global management consulting firm. The logo uses a classic serif font and a simple, elegant geometric icon. The lighting is bright and professional, creating an atmosphere of reliability and high-end business service. Minimalist and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBicWSmoq5PjWFLcsVGCsmSUr-I8eMD83qg-HX2E45ktxX59w_NbUnLs-SpeYNdRSUIeeJop_yKpTWe1piHPO1ShKJG1jsHrC-Pr0xsfadqmMXN45m3dJklXNaIhjMs6GEzMQAn_5YiosOMN53nHxGhpsHbK8grhsn5i0pWWnK0jPAe3pXReZimzDCE-9C7Im1Lq3qLYJtY586x-x9_CIpYIY5EDw2OhHLg3w2bRpuZbVqW916-e92tMX66RgqO9BYo3JAiZQ4Rml8"/>
+</div>
+</div>
+<h3 class="font-title-lg text-title-lg mb-xs">Marketing Manager</h3>
+<p class="text-on-surface-variant font-body-md mb-md">Nexus Group • New York, NY</p>
+<div class="flex flex-wrap gap-xs mb-lg">
+<span class="px-sm py-xs bg-surface-container rounded-lg font-label-md text-label-md text-secondary">Full-time</span>
+<span class="px-sm py-xs bg-surface-container rounded-lg font-label-md text-label-md text-secondary">$95k - $130k</span>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-md text-label-md text-outline">Posted 1d ago</span>
+<button class="text-secondary font-bold hover:text-primary transition-colors">Apply Now</button>
+</div>
+</div>
+<!-- Job Card 4 -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant job-card-hover transition-all duration-300 flex flex-col h-full">
+<div class="flex justify-between items-start mb-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A vibrant yet professional logo for a creative social media platform. The mark is a stylized letter S with a subtle gradient effect in a deep blue tone. The style is modern, approachable, and highly polished, suitable for a cutting-edge digital workspace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVepaqcxTFiMcPjIg8N-44SW8ssjWD8I9JXvnoJ72NHwECRlFtlEt48N7FHYxmH7GnageG5GRzORuyYjSLDB8sCjULYc6vR5Z0QFZUU5uuoyqmI8im1ngwWrFuggTwn_NhtyTHnk_lVNRdWQp2npsCXA-Cb4AXTNG0Y8WCRiED5Q6AbEsXr0ra-CBJ8cZE3-aZWyTc0HXarv38w89mvf2_MW6gzHOoIDBAZBR1o04d_0gEWbx54FW8svALjEtbEGP2ayaZKlAoRac"/>
+</div>
+</div>
+<h3 class="font-title-lg text-title-lg mb-xs">Data Scientist</h3>
+<p class="text-on-surface-variant font-body-md mb-md">DataViz • San Francisco, CA</p>
+<div class="flex flex-wrap gap-xs mb-lg">
+<span class="px-sm py-xs bg-surface-container rounded-lg font-label-md text-label-md text-secondary">Full-time</span>
+<span class="px-sm py-xs bg-surface-container rounded-lg font-label-md text-label-md text-secondary">$140k - $190k</span>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-md text-label-md text-outline">Posted 2d ago</span>
+<button class="text-secondary font-bold hover:text-primary transition-colors">Apply Now</button>
+</div>
+</div>
+<!-- Job Card 5 -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant job-card-hover transition-all duration-300 flex flex-col h-full">
+<div class="flex justify-between items-start mb-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A clean and modern logo for a sustainable energy company, featuring a minimalist leaf icon integrated with a tech bolt. The colors are professional and muted, emphasizing stability and innovation. The photography is sharp and high-key, conveying a bright, light-mode design feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCllpgWAyDsxfAE1DuX2S-HYfFCjjv-wqgur-j5jrJ7rb8r-oSMh6vpg19kHS8KscwYtmA6YdQGdXxKK68cNycnO0bqYq8VkhKjzOogiIgpnNvWlIdNCghQZW-Xel8QEuB5F75WEzdDIfCdbeBCkLq-1zxmWrBZq-1PVQSJtEvyEYo39_CadbyCxNZnWNTMvPVJqNH2y-cjgwhslAS5QhVeLFbbbmKf4qgiSToUjgrOz11D3cesJGzIxZtgbMl5GIUc1bBI78p7ulI"/>
+</div>
+<span class="px-sm py-xs bg-surface-container-high text-on-surface-variant rounded-full font-label-md text-label-md">Urgent</span>
+</div>
+<h3 class="font-title-lg text-title-lg mb-xs">Operations Lead</h3>
+<p class="text-on-surface-variant font-body-md mb-md">GreenGrid • Berlin, DE</p>
+<div class="flex flex-wrap gap-xs mb-lg">
+<span class="px-sm py-xs bg-surface-container rounded-lg font-label-md text-label-md text-secondary">Full-time</span>
+<span class="px-sm py-xs bg-surface-container rounded-lg font-label-md text-label-md text-secondary">€70k - €95k</span>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-md text-label-md text-outline">Posted 3d ago</span>
+<button class="text-secondary font-bold hover:text-primary transition-colors">Apply Now</button>
+</div>
+</div>
+<!-- Job Card 6 -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant job-card-hover transition-all duration-300 flex flex-col h-full">
+<div class="flex justify-between items-start mb-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional branding for a boutique financial services firm, featuring a high-contrast wordmark in a crisp sans-serif font. The layout is clean and minimalist, with even studio lighting. The brand personality is efficient, high-trust, and modern corporate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvTF0l9MUOBsUK_1PyuaAAhparWn1DFY-uaXzNuFZEkGv_puP3JfH2Q0XddmjQzMHturLA1bssBmDBdMIcGdcz5_vSPiPkf9srEgSZK_fTN1zu8M_Fk5hd5sU0omHvJ_V42suqjmegZS15uNC4U6Oh081noOGNgCZEQgTZgJw5Ns5TVsXiUipUeRqNNmlK8pRDZ3V7FActztBv1zozbZqEAONPTbvBpYvjjBKiA9LEKdMTyx_QdlztA2Pkp6w4cSwroEwXn6JfuxM"/>
+</div>
+</div>
+<h3 class="font-title-lg text-title-lg mb-xs">UX Researcher</h3>
+<p class="text-on-surface-variant font-body-md mb-md">UserCentric • Remote (US)</p>
+<div class="flex flex-wrap gap-xs mb-lg">
+<span class="px-sm py-xs bg-surface-container rounded-lg font-label-md text-label-md text-secondary">Full-time</span>
+<span class="px-sm py-xs bg-surface-container rounded-lg font-label-md text-label-md text-secondary">$115k - $145k</span>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-md text-label-md text-outline">Posted 4d ago</span>
+<button class="text-secondary font-bold hover:text-primary transition-colors">Apply Now</button>
+</div>
+</div>
+</div>
+<div class="mt-xl text-center md:hidden">
+<button class="w-full py-md border border-secondary text-secondary font-bold rounded-xl hover:bg-surface-container-low transition-all">View All Jobs</button>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-xl max-w-container-max mx-auto px-lg">
+<div class="bg-primary-container text-white rounded-3xl p-xl flex flex-col md:flex-row items-center justify-between gap-xl relative overflow-hidden">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<div class="absolute -right-24 -bottom-24 w-80 h-80 bg-secondary rounded-full blur-3xl"></div>
+</div>
+<div class="relative z-10 text-center md:text-left">
+<h2 class="font-headline-lg text-headline-lg mb-sm">Hiring for your team?</h2>
+<p class="font-body-lg text-body-lg text-on-primary-container max-w-lg">Access our network of over 2.5 million qualified professionals and find your next star hire today.</p>
+</div>
+<div class="relative z-10 flex flex-col sm:flex-row gap-md">
+<button class="px-xl py-md bg-secondary-container text-white rounded-xl font-bold hover:opacity-90 transition-all">Post a Job Now</button>
+<button class="px-xl py-md bg-white/10 border border-white/20 text-white rounded-xl font-bold hover:bg-white/20 transition-all">Schedule a Demo</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl bg-surface-container-highest border-t border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-lg max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<span class="font-headline-md text-headline-md font-bold text-primary mb-md block">CareerStream</span>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md max-w-xs">Connecting ambition with opportunity since 2024. Your trusted partner in professional growth.</p>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg mb-md">For Seekers</h4>
+<ul class="space-y-sm">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">About Us</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Privacy Policy</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg mb-md">For Employers</h4>
+<ul class="space-y-sm">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">For Employers</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Career Advice</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Contact Support</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg mb-md">Newsletter</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">Get the latest jobs sent to your inbox.</p>
+<div class="flex gap-xs">
+<input class="bg-surface-container border border-outline-variant rounded-lg px-md py-sm focus:ring-secondary w-full text-body-md" placeholder="Email address" type="email"/>
+<button class="bg-secondary text-white p-sm rounded-lg material-symbols-outlined">send</button>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-lg mt-xl pt-lg border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-md">
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 CareerStream Inc. All rights reserved.</p>
+<div class="flex gap-md">
+<a class="text-outline hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-outline hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="text-outline hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions and focus handling
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('border-secondary');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('border-secondary');
+            });
+        });
+
+        // Floating Header on Scroll
+        let lastScroll = 0;
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 50) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
+</body></html>
